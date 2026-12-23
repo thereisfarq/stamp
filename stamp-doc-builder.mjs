@@ -88,7 +88,7 @@ async function clientFont(file, family) {
   }
 }
 
-async function capture(form, mark, studioLockup) {
+async function capture(form, mark) {
   const file = checkedFile(get(form, 'logo').files[0], logoTypes, 12, 'The primary logo');
   if (!file) throw new Error('Add the client’s primary logo.');
   const displayFile = checkedFile(get(form, 'displayFile').files[0], fontTypes, 12, 'The display font');
@@ -107,7 +107,7 @@ async function capture(form, mark, studioLockup) {
   const bodyName = value(form, 'bodyName');
   const displayName = value(form, 'displayName');
   const project = {
-    name, mark, studioLockup, assets, colors, fonts, bodyName, displayName, file,
+    name, mark, assets, colors, fonts, bodyName, displayName, file,
     version: value(form, 'version'), overview: value(form, 'overview'),
     positioning: value(form, 'positioning'), voice: value(form, 'voice'), usage: value(form, 'usage'),
     logoNotes: value(form, 'logoNotes'), sample: value(form, 'sample'),
@@ -309,12 +309,11 @@ export async function mount(root) {
   next.addEventListener('click', () => { page++; showPage(); });
 
   const studioResources = async () => {
-    const [mark, studioLockup] = await Promise.all([
+    const resources = await Promise.all([
       loadImage('./farq.svg'),
-      loadImage('./farq-lockup.svg'),
       ...[display, body].map(family => document.fonts.load('24px "' + family + '"', 'FARQ'))
     ]);
-    return { mark, studioLockup };
+    return resources[0];
   };
 
   form.addEventListener('submit', async event => {
@@ -322,8 +321,8 @@ export async function mount(root) {
     const revision = draft;
     running('Preparing preview…');
     try {
-      const { mark, studioLockup } = await studioResources();
-      const result = await capture(form, mark, studioLockup);
+      const mark = await studioResources();
+      const result = await capture(form, mark);
       if (revision !== draft) {
         message.textContent = 'Details changed. Generate a fresh preview.';
         return;

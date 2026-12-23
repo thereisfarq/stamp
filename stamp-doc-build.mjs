@@ -20,5 +20,4 @@ for (const [alias, font] of Object.entries({
   await copyFile(join(fonts, alias + '-OFL.txt'), join(deploy, 'fonts', alias + '-OFL.txt'));
 }
 await copyFile(join(sourceDir, 'stamp-doc-farq.svg'), join(deploy, 'farq.svg'));
-await copyFile(join(sourceDir, 'stamp-doc-farq-lockup.svg'), join(deploy, 'farq-lockup.svg'));
 await writeFile(join(deploy, 'builder.mjs'), parts.join('\n\n'));

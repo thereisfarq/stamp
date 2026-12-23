@@ -96,7 +96,7 @@ function cover(ctx, project) {
   ctx.save();
   ctx.globalAlpha = 0.15;
   ctx.filter = 'brightness(0)';
-  fit(ctx, project.studioLockup, margin, margin, W - 2 * margin, H - 2 * margin);
+  fit(ctx, project.mark, margin, margin, W - 2 * margin, H - 2 * margin);
   ctx.restore();
   type(ctx, 'FARQ × ' + project.name.toLocaleUpperCase(), W / 2, H / 2, {
     size: 100, family: display, color: paper, align: 'center', width: 970
