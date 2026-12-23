@@ -1,0 +1,68 @@
+name: Deploy Stamp to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Stage the public Stamp app
+        run: |
+          mkdir _site
+          cp index.html stamp-logo.svg favicon-elephant.png brand-documents.html studio.css unlock.mjs _site/
+          touch _site/.nojekyll
+      - name: Configure the private builder
+        shell: bash
+        env:
+          STAMP_USERNAME: ${{ secrets.STAMP_USERNAME }}
+          STAMP_PASSPHRASE: ${{ secrets.STAMP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$STAMP_USERNAME" && -z "$STAMP_PASSPHRASE" ]]; then
+            printf '%s\n' 'The brand documents builder will stay locked until credentials are configured.'
+            exit 0
+          fi
+          if [[ -z "$STAMP_USERNAME" || -z "$STAMP_PASSPHRASE" ]]; then
+            printf '%s\n' 'Set both Stamp repository secrets before deploying.' >&2
+            exit 1
+          fi
+          fonts="$RUNNER_TEMP/stamp-fonts"
+          mkdir -p "$fonts"
+          base="https://raw.githubusercontent.com/google/fonts/main/ofl"
+          fetch_family() {
+            curl --fail --silent --show-error --retry 3 "$base/$1/$2" -o "$fonts/$3"
+            curl --fail --silent --show-error --retry 3 "$base/$1/OFL.txt" -o "$fonts/$4-OFL.txt"
+          }
+          fetch_family bebasneue BebasNeue-Regular.ttf BebasNeue-Regular.ttf bebas
+          fetch_family intertight 'InterTight%5Bwght%5D.ttf' 'InterTight[wght].ttf' inter
+          fetch_family rajdhani Rajdhani-Regular.ttf Rajdhani-Regular.ttf rajdhani
+          fetch_family notonastaliqurdu 'NotoNastaliqUrdu%5Bwght%5D.ttf' 'NotoNastaliqUrdu[wght].ttf' urdu
+          node stamp-doc-build.mjs _site "$fonts"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Publish Stamp
+        id: deployment
+        uses: actions/deploy-pages@v4
