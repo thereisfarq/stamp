@@ -7,6 +7,7 @@ const paper = '#ffffff';
 const body = 'Inter Tight';
 const display = 'Bebas Neue';
 const muted = '#565256';
+const fontScale = 0.85;
 
 function luminance(hex) {
   const [r, g, b] = hex.slice(1).match(/../g).map(channel => {
@@ -40,7 +41,7 @@ function rule(ctx, x, y, end, color = '#c9c6c9') {
 
 function type(ctx, value, x, y, options = {}) {
   const { size = 19, family = body, color = ink, align = 'left', weight = 400, width, direction = 'ltr' } = options;
-  ctx.font = weight + ' ' + size + 'px "' + family + '"';
+  ctx.font = weight + ' ' + (size * fontScale) + 'px "' + family + '"';
   ctx.fillStyle = color;
   ctx.textBaseline = 'middle';
   ctx.textAlign = align;
@@ -104,13 +105,18 @@ function standard(ctx, project, title, page) {
 function cover(ctx, project, closing) {
   rectangle(ctx, 0, 0, W, H, red);
   const heading = closing ? 'PROJECT BY FARQ STUDIO' : 'FARQ × ' + project.name.toLocaleUpperCase();
-  fit(ctx, project.mark, W / 2 - 100, 76, 200, 251);
-  type(ctx, heading, W / 2, 385, { size: closing ? 65 : 100, family: display, color: paper, align: 'center', width: 970 });
-  type(ctx, closing ? project.name : 'BRAND GUIDELINES', W / 2, 469, {
+  const positions = closing
+    ? { mark: 76, markHeight: 251, title: 385, subtitle: 469, credit: 708 }
+    : { mark: 154, markHeight: 226, title: 425, subtitle: 491, credit: 621 };
+  fit(ctx, project.mark, W / 2 - 100, positions.mark, 200, positions.markHeight);
+  type(ctx, heading, W / 2, positions.title, {
+    size: closing ? 65 : 100, family: display, color: paper, align: 'center', width: 970
+  });
+  type(ctx, closing ? project.name : 'BRAND GUIDELINES', W / 2, positions.subtitle, {
     size: 22, color: paper, align: 'center', width: 800
   });
-  rule(ctx, margin, 656, W - margin, '#d39194');
-  credit(ctx, 708);
+  if (closing) rule(ctx, margin, 656, W - margin, '#d39194');
+  credit(ctx, positions.credit);
 }
 
 function overview(ctx, project) {
@@ -248,7 +254,7 @@ function typography(ctx, project) {
     });
     [12, 16, 21].forEach((specimenSize, index) => {
       const x = margin + 337 * index;
-      type(ctx, specimenSize + ' pt', x, y + 194, { size: 13, weight: 700 });
+      type(ctx, (specimenSize * fontScale).toFixed(1) + ' pt', x, y + 194, { size: 13, weight: 700 });
       type(ctx, 'Look for 0 O 1 l I  rn m', x + 57, y + 194, {
         size: specimenSize / (841.89 / W), family, width: 250
       });
