@@ -80,17 +80,6 @@ function fit(ctx, image, x, y, width, height) {
   ctx.drawImage(image, x + (width - w) / 2, y + (height - h) / 2, w, h);
 }
 
-function credit(ctx, y, opacity = 0.8) {
-  ctx.save();
-  ctx.globalAlpha = opacity;
-  type(ctx, 'फ़र्क़ स्टूडियो', W / 2 - 160, y, { size: 25, family: 'Rajdhani', color: paper, align: 'center' });
-  type(ctx, 'فرق اسٹوڈیو', W / 2 + 160, y, {
-    size: 22, family: 'Noto Nastaliq Urdu', color: paper, align: 'center', direction: 'rtl'
-  });
-  ctx.restore();
-  type(ctx, 'FARQ STUDIO', W / 2, y, { size: 29, color: paper, align: 'center', weight: 750 });
-}
-
 function standard(ctx, project, title, page) {
   rectangle(ctx, 0, 0, W, H, paper);
   type(ctx, project.name, margin, 44, { size: 17, weight: 700, width: 550 });
