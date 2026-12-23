@@ -95,13 +95,11 @@ function cover(ctx, project) {
   rectangle(ctx, 0, 0, W, H, red);
   ctx.save();
   ctx.globalAlpha = 0.15;
-  fit(ctx, project.variants[0].canvas, margin, margin, W - 2 * margin, H - 2 * margin);
+  ctx.filter = 'brightness(0)';
+  fit(ctx, project.studioLockup, margin, margin, W - 2 * margin, H - 2 * margin);
   ctx.restore();
-  type(ctx, 'FARQ × ' + project.name.toLocaleUpperCase(), W / 2, 372, {
+  type(ctx, 'FARQ × ' + project.name.toLocaleUpperCase(), W / 2, H / 2, {
     size: 100, family: display, color: paper, align: 'center', width: 970
-  });
-  type(ctx, 'BRAND GUIDELINES', W / 2, 442, {
-    size: 22, color: paper, align: 'center', width: 800
   });
 }
 
