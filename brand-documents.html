@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Brand documents | Stamp</title>
+<link rel="stylesheet" href="./studio.css">
+<script type="module" src="./unlock.mjs"></script>
+</head>
+<body>
+<header><a href="./" aria-label="Back to Stamp">← Stamp</a><button type="button" id="lock" hidden>Lock document builder</button></header>
+<main>
+<section id="gate" class="gate">
+<p class="label">FARQ STUDIO</p>
+<h1>Brand documents</h1>
+<p>Sign in to prepare a client’s brand guidelines and asset kit.</p>
+<form id="unlock">
+<label>Username<input name="username" autocomplete="username" required maxlength="120"></label>
+<label>Passphrase<input name="password" type="password" autocomplete="current-password" required maxlength="512"></label>
+<button>Unlock builder</button>
+</form>
+<p id="access-status" role="status"></p>
+</section>
+<section id="studio" hidden></section>
+</main>
+</body>
+</html>
