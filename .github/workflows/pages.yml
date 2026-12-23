@@ -33,21 +33,10 @@ jobs:
           mkdir _site
           cp index.html stamp-logo.svg favicon-elephant.png brand-documents.html studio.css unlock.mjs _site/
           touch _site/.nojekyll
-      - name: Configure the private builder
+      - name: Build the document studio and bundle fonts
         shell: bash
-        env:
-          STAMP_USERNAME: ${{ secrets.STAMP_USERNAME }}
-          STAMP_PASSPHRASE: ${{ secrets.STAMP_PASSPHRASE }}
         run: |
           set -euo pipefail
-          if [[ -z "$STAMP_USERNAME" && -z "$STAMP_PASSPHRASE" ]]; then
-            printf '%s\n' 'The brand documents builder will stay locked until credentials are configured.'
-            exit 0
-          fi
-          if [[ -z "$STAMP_USERNAME" || -z "$STAMP_PASSPHRASE" ]]; then
-            printf '%s\n' 'Set both Stamp repository secrets before deploying.' >&2
-            exit 1
-          fi
           fonts="$RUNNER_TEMP/stamp-fonts"
           mkdir -p "$fonts"
           base="https://raw.githubusercontent.com/google/fonts/main/ofl"
