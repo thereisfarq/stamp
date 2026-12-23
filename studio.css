@@ -1,7 +1,5 @@
 @font-face{font-family:Bebas Neue;src:url('./fonts/bebas.ttf')}
 @font-face{font-family:Inter Tight;src:url('./fonts/inter.ttf');font-weight:100 900}
-@font-face{font-family:Rajdhani;src:url('./fonts/rajdhani.ttf')}
-@font-face{font-family:Noto Nastaliq Urdu;src:url('./fonts/urdu.ttf')}
 
 :root{font-family:"Inter Tight",Arial,sans-serif;--bg:#412833;--panel:#523743;--panel-raised:#5c414e;--fg:#fff;--muted:#e7d3d8;--line:#e5c7ca80;--accent:#e5c7ca;--ink:#412833;background:var(--bg);color:var(--fg)}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;-webkit-font-smoothing:antialiased}

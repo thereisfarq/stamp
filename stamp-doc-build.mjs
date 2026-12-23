@@ -14,9 +14,7 @@ const deploy = resolve(target);
 await mkdir(join(deploy, 'fonts'), { recursive: true });
 for (const [alias, font] of Object.entries({
   bebas: 'BebasNeue-Regular.ttf',
-  inter: 'InterTight[wght].ttf',
-  rajdhani: 'Rajdhani-Regular.ttf',
-  urdu: 'NotoNastaliqUrdu[wght].ttf'
+  inter: 'InterTight[wght].ttf'
 })) {
   await copyFile(join(fonts, font), join(deploy, 'fonts', alias + '.ttf'));
   await copyFile(join(fonts, alias + '-OFL.txt'), join(deploy, 'fonts', alias + '-OFL.txt'));

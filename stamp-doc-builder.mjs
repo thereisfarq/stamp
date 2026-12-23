@@ -311,8 +311,7 @@ export async function mount(root) {
   const studioResources = async () => {
     const resources = await Promise.all([
       loadImage('./farq.svg'),
-      ...[display, body, 'Rajdhani', 'Noto Nastaliq Urdu'].map(family =>
-        document.fonts.load('24px "' + family + '"', family === 'Rajdhani' ? 'फ़र्क़' : family.includes('Urdu') ? 'فرق' : 'FARQ'))
+      ...[display, body].map(family => document.fonts.load('24px "' + family + '"', 'FARQ'))
     ]);
     return resources[0];
   };

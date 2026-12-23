@@ -91,21 +91,24 @@ function standard(ctx, project, title, page) {
   type(ctx, String(page).padStart(2, '0'), W - margin, 755, { align: 'right', size: 15 });
 }
 
-function cover(ctx, project, closing) {
+function cover(ctx, project) {
   rectangle(ctx, 0, 0, W, H, red);
-  const heading = closing ? 'PROJECT BY FARQ STUDIO' : 'FARQ × ' + project.name.toLocaleUpperCase();
-  const positions = closing
-    ? { mark: 76, markHeight: 251, title: 385, subtitle: 469, credit: 708 }
-    : { mark: 154, markHeight: 226, title: 425, subtitle: 491, credit: 621 };
-  fit(ctx, project.mark, W / 2 - 100, positions.mark, 200, positions.markHeight);
-  type(ctx, heading, W / 2, positions.title, {
-    size: closing ? 65 : 100, family: display, color: paper, align: 'center', width: 970
+  ctx.save();
+  ctx.globalAlpha = 0.15;
+  fit(ctx, project.variants[0].canvas, margin, margin, W - 2 * margin, H - 2 * margin);
+  ctx.restore();
+  type(ctx, 'FARQ × ' + project.name.toLocaleUpperCase(), W / 2, 372, {
+    size: 100, family: display, color: paper, align: 'center', width: 970
   });
-  type(ctx, closing ? project.name : 'BRAND GUIDELINES', W / 2, positions.subtitle, {
+  type(ctx, 'BRAND GUIDELINES', W / 2, 442, {
     size: 22, color: paper, align: 'center', width: 800
   });
-  if (closing) rule(ctx, margin, 656, W - margin, '#d39194');
-  credit(ctx, positions.credit);
+}
+
+function colophon(ctx, project) {
+  rectangle(ctx, 0, 0, W, H, red);
+  const size = 128;
+  fit(ctx, project.mark, (W - size) / 2, (H - size) / 2, size, size);
 }
 
 function overview(ctx, project) {
@@ -254,7 +257,7 @@ function typography(ctx, project) {
 
 function buildPages(project) {
   return [
-    ['Cover', ctx => cover(ctx, project, false)],
+    ['Cover', ctx => cover(ctx, project)],
     ['Brand overview', ctx => overview(ctx, project)],
     ['Logo system', ctx => logoSystem(ctx, project)],
     ['Grid & clear space', ctx => grid(ctx, project)],
@@ -262,7 +265,7 @@ function buildPages(project) {
     ['Colour palette', ctx => palette(ctx, project)],
     ['Colour contrast', ctx => matrix(ctx, project)],
     ['Type & readability', ctx => typography(ctx, project)],
-    ['Colophon', ctx => cover(ctx, project, true)]
+    ['Colophon', ctx => colophon(ctx, project)]
   ];
 }
 
